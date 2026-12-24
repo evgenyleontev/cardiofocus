@@ -17,6 +17,7 @@
 - `DEMO.md` — разбор скриншотов основного сценария.
 - `tests/acceptance.test.mjs` — 11 браузерных проверок; `tests/support.mjs` — запуск локального сервера и системного браузера.
 - `scripts/capture-demo.mjs` — генерация скриншотов в `docs/screenshots/`.
+- Живая версия: https://evgenyleontev.github.io/cardiofocus/ ; её источник — https://github.com/evgenyleontev/evgenyleontev.github.io (файлы `cardiofocus/index.html` и `cardiofocus/CardioFocus.html` — копии `CardioFocus.html`). Просмотр `CardioFocus.html` в GitHub показывает код, а не запускает приложение.
 
 ## Реальные команды запуска и проверки
 
@@ -43,3 +44,4 @@ npm.cmd run demo
 - После изменения интерфейса перегенерируйте скриншоты `npm run demo` и визуально просмотрите их.
 - Не публикуйте `demo_repairs.json` и `НАЧНИ_ЗДЕСЬ.md`: это материалы другого учебного шаблона. Секреты и `.env` не добавляйте.
 - После публикации сверяйте хэш коммита и SHA-256 `CardioFocus.html` в `ACCEPTANCE.md`; не переписывайте историю уже опубликованной ветки без необходимости.
+- После изменения `CardioFocus.html` обновляйте копию в `evgenyleontev/evgenyleontev.github.io` (`cardiofocus/index.html` и `cardiofocus/CardioFocus.html`) и проверяйте живую страницу в браузере: кнопка «Пример» должна строить отчёт без ошибок. GitHub Pages основного репозитория токену недоступен, пользовательский сайт включается автоматически.
