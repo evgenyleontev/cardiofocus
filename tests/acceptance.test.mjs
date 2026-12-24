@@ -77,6 +77,13 @@ test('Свежий запуск: пустая анкета, без ошибок 
     return [...duplicates];
   });
   assert.deepEqual(duplicateIds, []);
+
+  // index.html — точка входа для Timeweb и статического хостинга.
+  await page.goto(new URL('/index.html', appUrl).href, { waitUntil: 'load' });
+  await page.waitForURL(url => url.pathname.endsWith('/CardioFocus.html'));
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator('h1').innerText(), 'Сердце в деталях');
+
   assert.deepEqual(externalRequests(requests, appUrl), []);
   assert.deepEqual(errors, []);
 });

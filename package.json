@@ -5,7 +5,10 @@
   "description": "Кардиофокус — автономный учебный кардиопрофиль и дневник артериального давления.",
   "scripts": {
     "test": "node --test tests/acceptance.test.mjs",
-    "demo": "node scripts/capture-demo.mjs"
+    "test:timeweb": "node --test tests/timeweb-deploy.test.mjs",
+    "demo": "node scripts/capture-demo.mjs",
+    "timeweb:check": "node scripts/timeweb-deploy.mjs check",
+    "timeweb:plan": "node scripts/timeweb-deploy.mjs plan"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"

@@ -2,3 +2,8 @@ node_modules/
 *.log
 Thumbs.db
 .DS_Store
+
+# Секреты Timeweb Cloud и других сервисов — только локально
+.env
+.env.*
+!.env.example

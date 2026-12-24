@@ -88,14 +88,36 @@ npm test
 
 Фактические результаты последнего запуска, граничные значения, найденные ошибки и проверки, которые остаются ручными, записаны в [`ACCEPTANCE.md`](ACCEPTANCE.md).
 
+## Публикация на Timeweb Cloud
+
+Для App Platform подготовлены корневой [`index.html`](index.html) (перенаправляет на приложение) и подробная инструкция [`TIMEWEB_DEPLOY.md`](TIMEWEB_DEPLOY.md). Публикация выполняется через официальный Public API Timeweb Cloud (`POST /api/v2/apps`) помощником [`scripts/timeweb-deploy.mjs`](scripts/timeweb-deploy.mjs):
+
+```powershell
+# API-ключ хранится только локально: в .env или переменной окружения.
+# Скопируйте ключ в буфер, затем на текущую сессию PowerShell:
+$env:TIMEWEB_CLOUD_TOKEN = (Get-Clipboard -Raw).Trim()
+
+npm run timeweb:check   # проверить ключ, проекты, приложения и GitHub-подключение
+npm run timeweb:plan    # только показать репозиторий, коммит, тариф и будущий запрос
+# После проверки тарифа и согласия на списание:
+node scripts/timeweb-deploy.mjs create --yes
+```
+
+`check` и `plan` ничего не изменяют. `create` без флага `--yes` не выполняется; приложение с уже существующим именем не дублируется. Ключ читается из `TIMEWEB_CLOUD_TOKEN` или локального `.env` (шаблон — [`.env.example`](.env.example), сам `.env` в `.gitignore`), не печатается и не коммитится. Цена, выбор тарифа, ручной вариант через панель и устранение неполадок описаны в [`TIMEWEB_DEPLOY.md`](TIMEWEB_DEPLOY.md). Проверка помощника на mock API: `npm run test:timeweb`.
+
 ## Структура проекта
 
 - [`CardioFocus.html`](CardioFocus.html) — готовая однофайловая версия приложения.
+- [`index.html`](index.html) — точка входа для статического хостинга: перенаправляет на `CardioFocus.html`.
 - [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) — паспорт проекта: пользователь, сценарий, границы первой версии и критерии готовности.
 - [`ACCEPTANCE.md`](ACCEPTANCE.md) — таблица проверок, улучшения «до → после» и открытые замечания.
 - [`DEMO.md`](DEMO.md) — демонстрация основного сценария со скриншотами.
+- [`TIMEWEB_DEPLOY.md`](TIMEWEB_DEPLOY.md) — инструкция по подключению API-ключа и публикации на Timeweb Cloud.
+- [`.env.example`](.env.example) — шаблон локальных переменных для Timeweb без секретов.
 - [`tests/acceptance.test.mjs`](tests/acceptance.test.mjs), [`tests/support.mjs`](tests/support.mjs) — автоматические браузерные проверки и вспомогательные функции.
+- [`tests/timeweb-deploy.test.mjs`](tests/timeweb-deploy.test.mjs) — проверки помощника публикации на mock API.
 - [`scripts/capture-demo.mjs`](scripts/capture-demo.mjs) — воспроизводимая генерация скриншотов.
+- [`scripts/timeweb-deploy.mjs`](scripts/timeweb-deploy.mjs) — подключение к Timeweb Cloud API, просмотр плана и создание приложения.
 - [`docs/screenshots`](docs/screenshots) — результаты запуска `npm run demo`.
 
 ## Безопасность и данные
