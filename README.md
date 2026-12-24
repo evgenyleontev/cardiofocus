@@ -4,9 +4,9 @@
 
 ## ▶ Открыть приложение в браузере
 
-**Живая версия: [evgenyleontev.github.io/cardiofocus](https://evgenyleontev.github.io/cardiofocus/)**
+**Приложение на Timeweb Cloud: [evgenyleontev-cardiofocus-9808.twc1.net](https://evgenyleontev-cardiofocus-9808.twc1.net/)**
 
-Ссылка сразу открывает работающее приложение (опубликованная копия `CardioFocus.html` на GitHub Pages). Важно: если нажать на `CardioFocus.html` в списке файлов GitHub, GitHub покажет **исходный код** — это просмотр файла, а не запуск. Для запуска используйте ссылку выше либо откройте файл локально способом из раздела «Запуск».
+Ссылка сразу открывает работающее приложение, опубликованное в Timeweb Cloud App Platform. Дополнительная копия: [evgenyleontev.github.io/cardiofocus](https://evgenyleontev.github.io/cardiofocus/). Важно: если нажать на `CardioFocus.html` в списке файлов GitHub, GitHub покажет **исходный код** — это просмотр файла, а не запуск. Для запуска используйте ссылку выше либо откройте файл локально способом из раздела «Запуск».
 
 > Это образовательный инструмент для подготовки к разговору с врачом. Он не ставит диагноз, не назначает лечение и не заменяет консультацию специалиста.
 
@@ -29,7 +29,7 @@
 
 ### Вариант 1 — открыть онлайн
 
-Перейдите на [evgenyleontev.github.io/cardiofocus](https://evgenyleontev.github.io/cardiofocus/) — приложение загрузится как обычная веб-страница. Онлайн-версия проверена в Chrome: кнопка «Пример» строит отчёт с риском 12,0% без ошибок в консоли.
+Перейдите на [evgenyleontev-cardiofocus-9808.twc1.net](https://evgenyleontev-cardiofocus-9808.twc1.net/) (Timeweb Cloud) или на резервную копию [evgenyleontev.github.io/cardiofocus](https://evgenyleontev.github.io/cardiofocus/) — приложение загрузится как обычная веб-страница. Онлайн-версия на Timeweb проверена в Chrome: корневой `index.html` перенаправляет на `CardioFocus.html`, кнопка «Пример» строит отчёт с риском 12,0% без ошибок в консоли.
 
 ### Вариант 2 — открыть файл напрямую
 

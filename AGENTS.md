@@ -21,7 +21,7 @@
 - `scripts/timeweb-deploy.mjs` — подключение к Timeweb Cloud Public API: `check`, `plan`, `create --yes`, `status`.
 - `index.html` — точка входа для Timeweb/статического хостинга, перенаправляет на `CardioFocus.html`.
 - `TIMEWEB_DEPLOY.md` — инструкция публикации на Timeweb Cloud; `.env.example` — шаблон локальных переменных без значений.
-- Живая версия: https://evgenyleontev.github.io/cardiofocus/ ; её источник — https://github.com/evgenyleontev/evgenyleontev.github.io (файлы `cardiofocus/index.html` и `cardiofocus/CardioFocus.html` — копии `CardioFocus.html`). Просмотр `CardioFocus.html` в GitHub показывает код, а не запускает приложение.
+- Основная живая версия на Timeweb Cloud: https://evgenyleontev-cardiofocus-9808.twc1.net/ (App Platform, приложение id `316791`, автодеплой из `main`). Дополнительная копия на GitHub Pages: https://evgenyleontev.github.io/cardiofocus/ ; её источник — https://github.com/evgenyleontev/evgenyleontev.github.io (файлы `cardiofocus/index.html` и `cardiofocus/CardioFocus.html` — копии `CardioFocus.html`). Просмотр `CardioFocus.html` в GitHub показывает код, а не запускает приложение.
 
 ## Реальные команды запуска и проверки
 

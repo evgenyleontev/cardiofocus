@@ -76,7 +76,7 @@ async function handler(req, res) {
     return send(res, 201, { app, response_id: 'test-response-id' });
   }
   if (req.method === 'GET' && url.pathname === '/api/v2/apps/555') {
-    return send(res, 200, { app: { id: 555, name: 'Cardiofocus', status: 'success', domains: ['cardiofocus-555.twc1.net'] } });
+    return send(res, 200, { app: { id: 555, name: 'Cardiofocus', status: 'success', domains: [{ fqdn: 'cardiofocus-555.twc1.net', is_technical: true }] } });
   }
   return send(res, 404, { message: 'not found' });
 }

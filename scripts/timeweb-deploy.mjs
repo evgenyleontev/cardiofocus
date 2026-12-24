@@ -40,6 +40,12 @@ function fail(message) {
   console.error(`\nОшибка: ${redact(message)}`);
 }
 
+function domainNames(app) {
+  return (Array.isArray(app?.domains) ? app.domains : [])
+    .map(domain => typeof domain === 'string' ? domain : domain?.fqdn)
+    .filter(Boolean);
+}
+
 function listFrom(payload, key) {
   if (Array.isArray(payload)) return payload;
   if (Array.isArray(payload?.[key])) return payload[key];
@@ -286,7 +292,7 @@ async function commandCreate(args) {
   console.log('Timeweb Cloud принял запрос на создание приложения.');
   console.log(`id: ${app?.id ?? '—'}`);
   console.log(`status: ${app?.status ?? '—'} (создание и первый деплой выполняются асинхронно)`);
-  console.log(`домены: ${Array.isArray(app?.domains) ? app.domains.join(', ') || '(появятся после деплоя)' : '—'}`);
+  console.log(`домены: ${domainNames(app).join(', ') || '(появятся после деплоя)'}`);
   console.log('Проверьте статус и деплой в Timeweb Cloud → App Platform → ваше приложение.');
   console.log('После появления домена откройте его в браузере и проверьте кнопку «Пример».');
 }
@@ -299,7 +305,7 @@ async function commandStatus(args) {
   console.log(`id: ${app?.id ?? appId}`);
   console.log(`name: ${app?.name ?? '—'}`);
   console.log(`status: ${app?.status ?? '—'}`);
-  console.log(`домены: ${Array.isArray(app?.domains) ? app.domains.join(', ') || '(пока нет)' : '—'}`);
+  console.log(`домены: ${domainNames(app).join(', ') || '(пока нет)'}`);
 }
 
 function printHelp() {
