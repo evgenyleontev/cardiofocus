@@ -137,7 +137,11 @@ function presetPrice(preset) {
 }
 
 function presetMoscow(preset) {
-  return /msk|moscow|москв/i.test(String(preset.location || preset.location_name || ''));
+  const location = String(preset.location || preset.location_name || '').toLowerCase();
+  const description = String(preset.description_short || preset.description || '');
+  // По документации Timeweb Cloud локация ru-3 — это Москва (MSK-1);
+  // ru-1 — Санкт-Петербург. В названии тарифа также бывает MSK.
+  return location === 'ru-3' || /москв/i.test(location) || /(^|[^a-z])(msk|moscow)([^a-z]|$)|москв/i.test(description);
 }
 
 function pickPreset(presets) {
@@ -167,7 +171,7 @@ function printContext(context) {
   const { project, provider, repository, branch, commit, preset, presets, apps, existingApp } = context;
   console.log(`API: ${API_BASE}`);
   console.log(`Проект: ${project.name} (id ${project.id})`);
-  console.log(`VCS: ${provider.provider_type ?? 'provider'} / ${provider.login ?? '—'} (provider_id ${provider.provider_id ?? provider.id})`);
+  console.log(`VCS: ${provider.provider_type ?? provider.provider ?? provider.type ?? 'provider'} / ${provider.login ?? '—'} (provider_id ${provider.provider_id ?? provider.id})`);
   console.log(`Репозиторий: ${repository.full_name || repository.name} (id ${repository.id})`);
   console.log(`Ветка: ${branch}`);
   console.log(`Последний коммит: ${commit.sha}`);
@@ -250,7 +254,7 @@ async function commandCheck() {
   console.log('Ключ принят Timeweb Cloud API.');
   console.log(`Проектов: ${projects.length}; приложений: ${apps.length}; подключённых VCS-провайдеров: ${providers.length}.`);
   for (const project of projects) console.log(`  проект ${project.id}: ${project.name}${project.is_default ? ' (по умолчанию)' : ''}`);
-  for (const provider of providers) console.log(`  VCS ${provider.provider_type ?? '—'}: ${provider.login ?? '—'} (${provider.provider_id ?? provider.id})`);
+  for (const provider of providers) console.log(`  VCS ${provider.provider_type ?? provider.provider ?? provider.type ?? '—'}: ${provider.login ?? '—'} (${provider.provider_id ?? provider.id})`);
   for (const app of apps) console.log(`  приложение ${app.id}: ${app.name} — ${app.status ?? '—'}`);
   console.log('\nДальше: node scripts/timeweb-deploy.mjs plan');
 }

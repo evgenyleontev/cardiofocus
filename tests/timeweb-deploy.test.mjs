@@ -43,7 +43,7 @@ async function handler(req, res) {
     return send(res, 200, { apps: state.apps, meta: { total: state.apps.length } });
   }
   if (req.method === 'GET' && url.pathname === '/api/v1/vcs-provider') {
-    return send(res, 200, { providers: [{ provider_id: 'prov-1', login: 'evgenyleontev', provider_type: 'github' }] });
+    return send(res, 200, { providers: [{ provider_id: 'prov-1', login: 'evgenyleontev', provider: 'github' }] });
   }
   if (req.method === 'GET' && url.pathname === '/api/v1/vcs-provider/prov-1') {
     return send(res, 200, { repositories: [{ id: 'repo-1', name: 'cardiofocus', full_name: 'evgenyleontev/cardiofocus', url: 'https://github.com/evgenyleontev/cardiofocus' }] });
@@ -63,9 +63,9 @@ async function handler(req, res) {
   if (req.method === 'GET' && url.pathname === '/api/v1/presets/apps') {
     return send(res, 200, {
       frontend_presets: [
-        { id: 101, location: 'msk-1', price: 1, disk: 2048, description_short: '2 ГБ NVMe' },
-        { id: 102, location: 'msk-1', price: 2, disk: 4096, description_short: '4 ГБ NVMe' },
-        { id: 103, location: 'spb-1', price: 0, disk: 1024, description_short: 'другой регион' },
+        { id: 101, location: 'ru-3', price: 1, disk: 2048, description_short: 'Frontend app request preset MSK' },
+        { id: 102, location: 'ru-3', price: 2, disk: 4096, description_short: 'Frontend app request preset MSK' },
+        { id: 103, location: 'ru-1', price: 0, disk: 1024, description_short: 'Frontend app request preset' },
       ],
     });
   }
@@ -144,7 +144,7 @@ test('plan: выбирает свежий коммит, дешёвый тари�
   const result = await run(['plan']);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, new RegExp(COMPUTED_COMMIT));
-  assert.match(result.stdout, /101 \| 1 ₽\/мес \| 2048 МБ \| msk-1 \| 2 ГБ NVMe ← выбран/);
+  assert.match(result.stdout, /101 \| 1 ₽\/мес \| 2048 МБ \| ru-3 \| Frontend app request preset MSK ← выбран/);
   assert.match(result.stdout, /"framework": "static-nobuild"/);
   assert.match(result.stdout, /"language": "javascript"/);
   assert.match(result.stdout, /"index_dir": "\/"/);
