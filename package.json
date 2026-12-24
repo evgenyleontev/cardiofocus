@@ -1,0 +1,13 @@
+{
+  "name": "cardiofocus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Кардиофокус — автономный учебный кардиопрофиль и дневник артериального давления.",
+  "scripts": {
+    "test": "node --test tests/acceptance.test.mjs",
+    "demo": "node scripts/capture-demo.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
